@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Workflow Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* ── Variables ──────────────────────────────────────────────────────── */
+:root{
+  --bg:     #f8f9fc;
+  --white:  #ffffff;
+  --border: #e2e5ec;
+  --hover:  #f2f4f8;
+
+  --text-1: #111827;
+  --text-2: #4b5563;
+  --text-3: #9ca3af;
+
+  --blue:   #2563eb;
+  --blue-lt:#eff6ff;
+  --green:  #059669;
+  --green-lt:#ecfdf5;
+  --red:    #dc2626;
+  --red-lt: #fef2f2;
+  --amber:  #d97706;
+  --amber-lt:#fffbeb;
+  --purple: #7c3aed;
+  --purple-lt:#f5f3ff;
+  --gray-lt:#f3f4f6;
+
+  --sidebar-w: 220px;
+  --topbar-h:  56px;
+  --r:  6px;
+  --r2: 10px;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+body{
+  background:var(--bg);
+  color:var(--text-1);
+  font-family:'Inter',sans-serif;
+  font-size:1rem;
+  line-height:1.5;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+.sidebar{
+  width:var(--sidebar-w);
+  min-width:var(--sidebar-w);
+  height:100vh;
+  background:var(--white);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 16px;
+  height:var(--topbar-h);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.brand-icon{
+  width:30px;height:30px;
+  background:var(--blue);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;font-weight:700;
+  flex-shrink:0;
+}
+.brand-name{
+  font-size:15px;font-weight:700;
+  color:var(--text-1);
+  white-space:nowrap;
+  letter-spacing:-0.01em;
+}
+
+.nav{
+  padding:12px 8px;
+  flex:1;overflow-y:auto;
+}
+.nav-group{margin-bottom:4px}
+.nav-label{
+  font-size:11px;font-weight:600;
+  color:var(--text-3);
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:8px 10px 4px;
+  display:block;
+}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;
+  border-radius:var(--r);
+  cursor:pointer;
+  font-size:13.5px;font-weight:400;
+  color:var(--text-2);
+  transition:background 0.12s, color 0.12s;
+  user-select:none;
+  line-height:1.2;
+}
+.nav-item:hover{background:var(--hover);color:var(--text-1)}
+.nav-item.active{
+  background:var(--blue-lt);
+  color:var(--blue);
+  font-weight:500;
+}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:0.8}
+.nav-item.active svg{opacity:1}
+.nav-badge{
+  margin-left:auto;
+  font-size:11px;font-family:'JetBrains Mono',monospace;
+  background:var(--gray-lt);
+  color:var(--text-3);
+  padding:1px 6px;
+  border-radius:99px;
+  line-height:1.6;
+  transition:background 0.12s,color 0.12s;
+}
+.nav-item.active .nav-badge{background:rgba(37,99,235,0.12);color:var(--blue)}
+
+.sidebar-foot{
+  padding:12px 16px;
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+  display:flex;align-items:center;gap:8px;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 0 2px var(--green-lt);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.live-text{font-size:11.5px;color:var(--text-3)}
+
+/* ── Main ───────────────────────────────────────────────────────────── */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  min-width:0;
+}
+
+/* ── Topbar ─────────────────────────────────────────────────────────── */
+.topbar{
+  height:var(--topbar-h);
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 24px;
+  gap:12px;
+  flex-shrink:0;
+}
+.topbar-title{
+  font-size:16px;font-weight:600;
+  color:var(--text-1);
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.topbar-sub{
+  font-size:12px;color:var(--text-3);
+  line-height:1;margin-top:2px;
+  font-family:'JetBrains Mono',monospace;
+}
+.topbar-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 14px;
+  height:32px;
+  border-radius:var(--r);
+  font-family:'Inter',sans-serif;
+  font-size:13px;font-weight:500;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:all 0.12s;
+  white-space:nowrap;
+  user-select:none;
+  line-height:1;
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:0.45;pointer-events:none}
+
+.btn-primary{
+  background:var(--blue);color:#fff;
+  border-color:var(--blue);
+}
+.btn-primary:hover{background:#1d4ed8}
+
+.btn-outline{
+  background:var(--white);color:var(--text-2);
+  border-color:var(--border);
+}
+.btn-outline:hover{background:var(--hover);color:var(--text-1);border-color:#cbd5e1}
+
+.btn-ghost{
+  background:transparent;color:var(--text-2);
+  border-color:transparent;
+}
+.btn-ghost:hover{background:var(--hover);color:var(--text-1)}
+
+.btn-danger{
+  background:var(--red-lt);color:var(--red);
+  border-color:rgba(220,38,38,0.2);
+}
+.btn-danger:hover{background:#fee2e2}
+
+.btn-success{
+  background:var(--green-lt);color:var(--green);
+  border-color:rgba(5,150,105,0.2);
+}
+
+.btn-sm{height:28px;padding:0 10px;font-size:12px}
+
+/* ── Content ────────────────────────────────────────────────────────── */
+.content{
+  flex:1;
+  overflow-y:auto;
+  padding:24px;
+}
+.page{display:none;animation:fade-in 0.18s ease}
+.page.active{display:block}
+@keyframes fade-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Stats grid ─────────────────────────────────────────────────────── */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:24px;
+}
+.stat{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  padding:20px;
+}
+.stat-label{
+  font-size:12px;font-weight:500;
+  color:var(--text-3);
+  text-transform:uppercase;letter-spacing:0.05em;
+  margin-bottom:10px;
+  display:block;
+}
+.stat-value{
+  font-size:32px;font-weight:700;
+  color:var(--text-1);
+  line-height:1;
+  letter-spacing:-0.03em;
+}
+.stat-sub{
+  font-size:12px;color:var(--text-3);
+  margin-top:5px;
+}
+
+/* ── Section header ─────────────────────────────────────────────────── */
+.sec{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.sec-title{
+  font-size:15px;font-weight:600;
+  color:var(--text-1);
+  letter-spacing:-0.01em;
+}
+.sec-count{
+  font-size:12px;
+  color:var(--text-3);
+  background:var(--gray-lt);
+  padding:2px 8px;border-radius:99px;
+}
+.sec-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* ── Card ───────────────────────────────────────────────────────────── */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+/* ── Table ──────────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{
+  padding:10px 16px;
+  font-size:11.5px;font-weight:600;
+  color:var(--text-3);
+  text-transform:uppercase;letter-spacing:0.06em;
+  text-align:left;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+  line-height:1;
+}
+tbody td{
+  padding:12px 16px;
+  font-size:13.5px;
+  color:var(--text-1);
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+  line-height:1.4;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--hover)}
+tbody tr{animation:row-in 0.2s ease both}
+@keyframes row-in{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── Badges ─────────────────────────────────────────────────────────── */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;
+  border-radius:99px;
+  font-size:11.5px;font-weight:500;
+  line-height:1.4;
+  white-space:nowrap;
+}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+.b-active    {background:var(--green-lt);color:var(--green)}
+.b-inactive  {background:var(--gray-lt);color:var(--text-3)}
+.b-pending   {background:var(--amber-lt);color:var(--amber)}
+.b-running   {background:#eff6ff;color:#3b82f6}
+.b-completed {background:var(--green-lt);color:var(--green)}
+.b-failed    {background:var(--red-lt);color:var(--red)}
+.b-cancelled {background:var(--gray-lt);color:var(--text-3)}
+.b-retrying  {background:var(--purple-lt);color:var(--purple)}
+.b-paused    {background:var(--amber-lt);color:var(--amber)}
+.b-start     {background:#eff6ff;color:#3b82f6}
+.b-end       {background:var(--red-lt);color:var(--red)}
+.b-task      {background:var(--blue-lt);color:var(--blue)}
+.b-decision  {background:var(--purple-lt);color:var(--purple)}
+.b-notif     {background:var(--amber-lt);color:var(--amber)}
+.b-misc      {background:var(--gray-lt);color:var(--text-2)}
+.b-version   {background:var(--gray-lt);color:var(--text-2);font-family:'JetBrains Mono',monospace;font-size:11px}
+.b-num       {background:var(--gray-lt);color:var(--text-2);font-family:'JetBrains Mono',monospace;font-size:11px}
+
+/* ── Mono text ──────────────────────────────────────────────────────── */
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.uid{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-3);cursor:pointer;transition:color 0.12s}
+.uid:hover{color:var(--blue)}
+.code{font-family:'JetBrains Mono',monospace;font-size:12px;color:#0d47a1;background:#e8f0fe;padding:2px 6px;border-radius:4px}
+
+/* ── Empty state ────────────────────────────────────────────────────── */
+.empty{
+  text-align:center;
+  padding:48px 24px;
+  color:var(--text-3);
+}
+.empty-title{font-size:14px;font-weight:500;color:var(--text-2);margin-bottom:4px}
+.empty-sub{font-size:13px}
+
+/* ── Spinner ────────────────────────────────────────────────────────── */
+.spin{
+  display:inline-block;
+  width:14px;height:14px;
+  border:2px solid rgba(0,0,0,0.08);
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin 0.65s linear infinite;
+  vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Forms ──────────────────────────────────────────────────────────── */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.label{
+  font-size:12px;font-weight:600;
+  color:var(--text-2);
+  letter-spacing:0.01em;
+  line-height:1;
+}
+.input{
+  width:100%;
+  height:36px;
+  padding:0 10px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  color:var(--text-1);
+  font-family:'Inter',sans-serif;
+  font-size:13.5px;
+  line-height:1;
+  outline:none;
+  transition:border-color 0.12s,box-shadow 0.12s;
+}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+.input::placeholder{color:var(--text-3)}
+select.input{cursor:pointer;padding-right:8px}
+textarea.input{height:auto;min-height:80px;padding:8px 10px;line-height:1.5;resize:vertical}
+.hint{font-size:11.5px;color:var(--text-3);line-height:1.3}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── Modal ──────────────────────────────────────────────────────────── */
+.overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  animation:ov-in 0.12s ease;
+}
+@keyframes ov-in{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  width:100%;max-width:480px;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  animation:modal-in 0.18s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modal-in{from{opacity:0;transform:scale(0.95) translateY(-8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+.modal-title{font-size:15px;font-weight:600;color:var(--text-1)}
+.modal-x{
+  margin-left:auto;width:26px;height:26px;
+  background:none;border:none;cursor:pointer;
+  color:var(--text-3);border-radius:6px;
+  font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.1s,color 0.1s;
+}
+.modal-x:hover{background:var(--hover);color:var(--text-1)}
+.modal-body{padding:18px 20px}
+.modal-foot{
+  padding:14px 20px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:flex-end;gap:8px;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────── */
+#toasts{
+  position:fixed;bottom:20px;right:20px;z-index:200;
+  display:flex;flex-direction:column;gap:8px;
+  pointer-events:none;
+}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  font-size:13px;color:var(--text-1);
+  box-shadow:0 4px 16px rgba(0,0,0,0.1);
+  min-width:200px;max-width:300px;
+  pointer-events:all;
+  animation:t-in 0.2s ease, t-out 0.25s ease 2.75s forwards;
+}
+@keyframes t-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes t-out{from{opacity:1}to{opacity:0;transform:translateY(4px)}}
+.toast-ok  .t-icon{color:var(--green)}
+.toast-err .t-icon{color:var(--red)}
+.toast-info .t-icon{color:var(--blue)}
+
+/* ── Log box ────────────────────────────────────────────────────────── */
+.logbox{
+  background:#0f172a;
+  border-radius:var(--r);
+  padding:12px 14px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  line-height:1.7;
+  max-height:240px;
+  overflow-y:auto;
+  color:#94a3b8;
+}
+.log-ts{color:#475569;margin-right:10px}
+.log-ok{color:#4ade80}
+.log-err{color:#f87171}
+.log-info{color:#60a5fa}
+
+/* ── Pipeline ───────────────────────────────────────────────────────── */
+.pipeline{
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;padding:2px 0 6px;
+  scrollbar-width:none;
+}
+.pipeline::-webkit-scrollbar{display:none}
+.pipe-node{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px;
+  border-radius:99px;
+  background:var(--gray-lt);
+  border:1px solid var(--border);
+  font-size:12px;font-weight:500;color:var(--text-2);
+  white-space:nowrap;flex-shrink:0;
+  transition:all 0.2s;
+}
+.pipe-node.done{background:var(--green-lt);border-color:rgba(5,150,105,0.25);color:var(--green)}
+.pipe-node.active{
+  background:var(--blue-lt);border-color:rgba(37,99,235,0.3);color:var(--blue);
+  animation:pipe-glow 1s ease-in-out infinite alternate;
+}
+@keyframes pipe-glow{from{box-shadow:none}to{box-shadow:0 0 0 3px rgba(37,99,235,0.12)}}
+.pipe-dot{width:4px;height:4px;border-radius:50%;background:currentColor}
+.pipe-arrow{
+  width:20px;height:1px;background:var(--border);
+  flex-shrink:0;position:relative;margin:0 4px;
+}
+.pipe-arrow::after{
+  content:'';position:absolute;right:-2px;top:-3px;
+  border-left:5px solid var(--border);
+  border-top:3px solid transparent;border-bottom:3px solid transparent;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────── */
+.tabs{
+  display:flex;gap:0;
+  border-bottom:1px solid var(--border);
+  margin-bottom:16px;
+}
+.tab{
+  padding:8px 16px;cursor:pointer;
+  font-size:13px;font-weight:400;
+  color:var(--text-3);
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  transition:all 0.12s;
+  line-height:1.4;
+}
+.tab:hover{color:var(--text-2)}
+.tab.active{color:var(--blue);font-weight:500;border-bottom-color:var(--blue)}
+
+/* ── Trigger page ───────────────────────────────────────────────────── */
+.trigger-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.result-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r2);padding:18px;
+  min-height:180px;
+}
+.result-empty{
+  display:flex;align-items:center;justify-content:center;
+  height:120px;color:var(--text-3);font-size:13px;text-align:center;
+}
+.result-meta{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px 20px;margin-bottom:14px;
+}
+.rm-label{font-size:11px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px}
+.rm-value{font-size:13px;color:var(--text-1)}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media(max-width:900px){.sidebar{display:none}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.stats{grid-template-columns:1fr}.trigger-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ── Sidebar ────────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">W</div>
+    <span class="brand-name">Workflow Engine</span>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-group">
+      <span class="nav-label">Overview</span>
+      <div class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </div>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Engine</span>
+      <div class="nav-item" data-page="workflows">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Workflows
+        <span class="nav-badge" id="nb-wf">0</span>
+      </div>
+      <div class="nav-item" data-page="steps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        Steps
+        <span class="nav-badge" id="nb-st">0</span>
+      </div>
+      <div class="nav-item" data-page="rules">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Rules
+        <span class="nav-badge" id="nb-ru">0</span>
+      </div>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Runtime</span>
+      <div class="nav-item" data-page="executions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Executions
+        <span class="nav-badge" id="nb-ex">0</span>
+      </div>
+      <div class="nav-item" data-page="trigger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Trigger
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="live-dot"></div>
+    <span class="live-text">Connected · localhost:8080</span>
+  </div>
+</aside>
+
+<!-- ── Main ───────────────────────────────────────────────────────── -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="pg-title">Dashboard</div>
+      <div class="topbar-sub" id="pg-sub">workflow-engine / overview</div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm" onclick="refresh()">↺ Refresh</button>
+      <button class="btn btn-primary btn-sm" onclick="nav('trigger')">+ New Execution</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ Dashboard ════════════════════════════════════════════ -->
+    <div class="page active" id="pg-dashboard">
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Workflows</span>
+          <div class="stat-value" id="st-wf">—</div>
+          <div class="stat-sub" id="st-wf-s">loading…</div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Completed</span>
+          <div class="stat-value" id="st-ok">—</div>
+          <div class="stat-sub">executions</div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Failed</span>
+          <div class="stat-value" id="st-fail" style="color:var(--red)">—</div>
+          <div class="stat-sub">need attention</div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Running</span>
+          <div class="stat-value" id="st-run" style="color:var(--blue)">—</div>
+          <div class="stat-sub">active now</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="sec-title">Recent Executions</span>
+        <div class="sec-right">
+          <button class="btn btn-ghost btn-sm" onclick="nav('executions')">View all →</button>
+        </div>
+      </div>
+      <div class="card" id="d-exec"></div>
+
+      <div class="sec" style="margin-top:20px">
+        <span class="sec-title">Active Workflows</span>
+        <div class="sec-right">
+          <button class="btn btn-ghost btn-sm" onclick="nav('workflows')">Manage →</button>
+        </div>
+      </div>
+      <div class="card" id="d-wf"></div>
+    </div>
+
+    <!-- ══ Workflows ════════════════════════════════════════════ -->
+    <div class="page" id="pg-workflows">
+      <div class="sec">
+        <span class="sec-title">Workflows</span>
+        <span class="sec-count" id="wf-cnt">0</span>
+        <div class="sec-right">
+          <button class="btn btn-primary btn-sm" onclick="openWF()">+ New Workflow</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>Name</th><th>Version</th><th>Status</th>
+            <th>Steps</th><th>ID</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="wf-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ Steps ═══════════════════════════════════════════════ -->
+    <div class="page" id="pg-steps">
+      <div class="sec">
+        <span class="sec-title">Steps</span>
+        <span class="sec-count" id="st-cnt">0</span>
+        <div class="sec-right">
+          <select class="input btn-sm" id="st-filter" style="width:180px;height:28px;font-size:12px" onchange="renderSteps()">
+            <option value="">All workflows</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="openStep()">+ New Step</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>#</th><th>Name</th><th>Type</th>
+            <th>Workflow</th><th>Metadata</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="st-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ Rules ════════════════════════════════════════════════ -->
+    <div class="page" id="pg-rules">
+      <div class="sec">
+        <span class="sec-title">Rules</span>
+        <span class="sec-count" id="ru-cnt">0</span>
+        <div class="sec-right">
+          <button class="btn btn-primary btn-sm" onclick="openRule()">+ New Rule</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>From Step</th><th>Condition</th>
+            <th>Next Step</th><th>Priority</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="ru-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ Executions ═══════════════════════════════════════════ -->
+    <div class="page" id="pg-executions">
+      <div class="sec">
+        <span class="sec-title">Executions</span>
+        <span class="sec-count" id="ex-cnt">0</span>
+        <div class="sec-right">
+          <select class="input" id="ex-filter" style="width:150px;height:28px;font-size:12px" onchange="renderExecs()">
+            <option value="">All statuses</option>
+            <option>PENDING</option><option>RUNNING</option>
+            <option>COMPLETED</option><option>FAILED</option>
+            <option>CANCELLED</option><option>RETRYING</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="nav('trigger')">+ Trigger</button>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="tabEx(this,'')">All</div>
+        <div class="tab" onclick="tabEx(this,'COMPLETED')">Completed</div>
+        <div class="tab" onclick="tabEx(this,'FAILED')">Failed</div>
+        <div class="tab" onclick="tabEx(this,'RUNNING')">Running</div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>ID</th><th>Workflow</th><th>Status</th>
+            <th>Triggered By</th><th>Retries</th><th>Started</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="ex-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ Trigger ══════════════════════════════════════════════ -->
+    <div class="page" id="pg-trigger">
+      <div class="sec" style="margin-bottom:20px">
+        <span class="sec-title">Trigger Execution</span>
+      </div>
+      <div class="trigger-grid">
+        <div class="card" style="padding:20px">
+          <div class="field">
+            <label class="label">Workflow *</label>
+            <select class="input" id="t-wf"><option value="">Select a workflow…</option></select>
+          </div>
+          <div class="field">
+            <label class="label">Triggered By *</label>
+            <input class="input" id="t-by" value="ui-user" placeholder="user@example.com"/>
+          </div>
+          <div class="field">
+            <label class="label">Input Data (JSON)</label>
+            <textarea class="input" id="t-data" placeholder='{"amount": 500, "status": "PENDING"}'></textarea>
+            <span class="hint">Available in rules as <span class="code">data.amount</span>, <span class="code">data.status</span>, etc.</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn btn-primary" id="t-sync" onclick="doTrigger('sync')">▶ Run (sync)</button>
+            <button class="btn btn-outline" id="t-async" onclick="doTrigger('async')">⚡ Queue (async)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec" style="margin-bottom:12px"><span class="sec-title" style="font-size:14px">Result</span></div>
+          <div class="result-card" id="t-result">
+            <div class="result-empty">Run an execution to see results here</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DSL reference -->
+      <div class="sec" style="margin-top:24px;margin-bottom:12px">
+        <span class="sec-title" style="font-size:14px">Rule Condition Reference</span>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Pattern</th><th>Example</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="code">DEFAULT</span></td><td><span class="code">DEFAULT</span></td><td style="color:var(--text-2)">Always matches — use as fallback</td></tr>
+            <tr><td><span class="code">data.key == 'value'</span></td><td><span class="code">data.status == 'APPROVED'</span></td><td style="color:var(--text-2)">String equality</td></tr>
+            <tr><td><span class="code">data.key != 'value'</span></td><td><span class="code">data.status != 'REJECTED'</span></td><td style="color:var(--text-2)">String not equal</td></tr>
+            <tr><td><span class="code">data.key > number</span></td><td><span class="code">data.amount > 1000</span></td><td style="color:var(--text-2)">Numeric greater-than</td></tr>
+            <tr><td><span class="code">data.key >= number</span></td><td><span class="code">data.score >= 80</span></td><td style="color:var(--text-2)">Numeric ≥</td></tr>
+            <tr><td><span class="code">data.key < number</span></td><td><span class="code">data.retries < 3</span></td><td style="color:var(--text-2)">Numeric less-than</td></tr>
+            <tr><td><span class="code">data.key == true</span></td><td><span class="code">data.approved == true</span></td><td style="color:var(--text-2)">Boolean check</td></tr>
+            <tr><td><span class="code">data.key != null</span></td><td><span class="code">data.orderId != null</span></td><td style="color:var(--text-2)">Existence check</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ── Modals ──────────────────────────────────────────────────────── -->
+<div class="overlay" id="m-wf"   style="display:none" onclick="oc(event,'m-wf')"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="m-wf-t">New Workflow</span><button class="modal-x" onclick="cm('m-wf')">✕</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="wf-id"/>
+    <div class="field"><label class="label">Name *</label><input class="input" id="wf-name" placeholder="e.g. Order Approval Workflow"/></div>
+    <div class="row2">
+      <div class="field"><label class="label">Version *</label><input class="input" id="wf-ver" type="number" min="1" value="1"/></div>
+      <div class="field"><label class="label">Status</label><select class="input" id="wf-active"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+    </div>
+    <div class="field"><label class="label">Input Schema (JSON, optional)</label><textarea class="input" id="wf-schema" placeholder='{"amount":"number","status":"string"}'></textarea></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="cm('m-wf')">Cancel</button><button class="btn btn-primary" onclick="saveWF()">Save</button></div>
+</div></div>
+
+<div class="overlay" id="m-step" style="display:none" onclick="oc(event,'m-step')"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="m-step-t">New Step</span><button class="modal-x" onclick="cm('m-step')">✕</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="step-id"/>
+    <div class="field"><label class="label">Workflow *</label><select class="input" id="step-wf"></select></div>
+    <div class="row2">
+      <div class="field"><label class="label">Name *</label><input class="input" id="step-name" placeholder="e.g. Validate Order"/></div>
+      <div class="field"><label class="label">Order *</label><input class="input" id="step-ord" type="number" min="1" value="1"/></div>
+    </div>
+    <div class="field"><label class="label">Step Type *</label><select class="input" id="step-type"><option>START</option><option>TASK</option><option>DECISION</option><option>NOTIFICATION</option><option>HTTP_CALL</option><option>SCRIPT</option><option>WAIT</option><option>PARALLEL</option><option>END</option></select></div>
+    <div class="field"><label class="label">Metadata (JSON, optional)</label><textarea class="input" id="step-meta" placeholder='{"action":"validateOrder"}'></textarea></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="cm('m-step')">Cancel</button><button class="btn btn-primary" onclick="saveStep()">Save</button></div>
+</div></div>
+
+<div class="overlay" id="m-rule" style="display:none" onclick="oc(event,'m-rule')"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="m-rule-t">New Rule</span><button class="modal-x" onclick="cm('m-rule')">✕</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="rule-id"/>
+    <div class="field"><label class="label">From Step *</label><select class="input" id="rule-step"></select></div>
+    <div class="field">
+      <label class="label">Condition *</label>
+      <input class="input" id="rule-cond" placeholder="DEFAULT  or  data.amount > 1000"/>
+      <span class="hint">Use DEFAULT as a catch-all fallback</span>
+    </div>
+    <div class="field"><label class="label">Next Step <span style="font-weight:400;color:var(--text-3)">(blank = terminal)</span></label><select class="input" id="rule-next"><option value="">— ends execution —</option></select></div>
+    <div class="field"><label class="label">Priority <span style="font-weight:400;color:var(--text-3)">(lower = evaluated first)</span></label><input class="input" id="rule-prio" type="number" value="0" min="0"/></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="cm('m-rule')">Cancel</button><button class="btn btn-primary" onclick="saveRule()">Save</button></div>
+</div></div>
+
+<div class="overlay" id="m-exec" style="display:none" onclick="oc(event,'m-exec')"><div class="modal" style="max-width:560px">
+  <div class="modal-head"><span class="modal-title">Execution Detail</span><button class="modal-x" onclick="cm('m-exec')">✕</button></div>
+  <div class="modal-body" id="exec-detail"></div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="cm('m-exec')">Close</button></div>
+</div></div>
+
+<div id="toasts"></div>
+
+<script>
+/* ── API ─────────────────────────────────────────────────────────── */
+const API = '/api/v1';
+async function http(method, path, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  if (body !== undefined) opts.body = JSON.stringify(body);
+  try {
+    const r = await fetch(API + path, opts);
+    const j = await r.json();
+    if (!j.success && j.error) throw new Error(j.error);
+    return j.data;
+  } catch(e) { toast(e.message || 'Request failed', 'err'); throw e; }
+}
+const GET   = p    => http('GET',    p);
+const POST  = (p,b)=> http('POST',   p, b);
+const PUT   = (p,b)=> http('PUT',    p, b);
+const PATCH = (p,b)=> http('PATCH',  p, b);
+const DEL   = p    => http('DELETE', p);
+
+/* ── State ───────────────────────────────────────────────────────── */
+const S = { wf:[], steps:[], rules:[], execs:[] };
+
+/* ── Fetch ───────────────────────────────────────────────────────── */
+async function fetchAll() {
+  await Promise.all([
+    GET('/workflows').then(d=>S.wf=d||[]).catch(()=>{}),
+    GET('/steps').then(d=>S.steps=d||[]).catch(()=>{}),
+    GET('/rules').then(d=>S.rules=d||[]).catch(()=>{}),
+    GET('/executions').then(d=>S.execs=d||[]).catch(()=>{}),
+  ]);
+  syncBadges();
+}
+async function refresh() {
+  toast('Refreshing…','info');
+  await fetchAll();
+  const a = document.querySelector('.page.active')?.id?.replace('pg-','');
+  if (a) renderPage(a);
+}
+function syncBadges() {
+  document.getElementById('nb-wf').textContent = S.wf.length;
+  document.getElementById('nb-st').textContent = S.steps.length;
+  document.getElementById('nb-ru').textContent = S.rules.length;
+  document.getElementById('nb-ex').textContent = S.execs.length;
+}
+
+/* ── Navigation ──────────────────────────────────────────────────── */
+const META = {
+  dashboard:  ['Dashboard',         'workflow-engine / overview'],
+  workflows:  ['Workflows',         'engine / workflows'],
+  steps:      ['Steps',             'engine / steps'],
+  rules:      ['Rules',             'engine / rules'],
+  executions: ['Executions',        'runtime / executions'],
+  trigger:    ['Trigger',           'runtime / trigger'],
+};
+function nav(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pg-'+name).classList.add('active');
+  document.querySelector('[data-page="'+name+'"]')?.classList.add('active');
+  const [t,s] = META[name]||[name,name];
+  document.getElementById('pg-title').textContent = t;
+  document.getElementById('pg-sub').textContent   = s;
+  renderPage(name);
+}
+document.querySelectorAll('.nav-item').forEach(el=>{
+  el.addEventListener('click', ()=>nav(el.dataset.page));
+});
+function renderPage(name) {
+  if (name==='dashboard')  renderDash();
+  if (name==='workflows')  renderWF();
+  if (name==='steps')      renderSteps();
+  if (name==='rules')      renderRules();
+  if (name==='executions') renderExecs();
+  if (name==='trigger')    renderTrigger();
+}
+
+/* ── Helpers ─────────────────────────────────────────────────────── */
+function badge(text, cls) {
+  return `<span class="badge b-${cls}"><span class="badge-dot"></span>${text}</span>`;
+}
+function uid(id) {
+  if(!id) return '<span style="color:var(--text-3)">—</span>';
+  const s = id.slice(0,8)+'…';
+  return `<span class="uid" title="${id}" onclick="navigator.clipboard.writeText('${id}');toast('ID copied','ok')">${s}</span>`;
+}
+function wfName(id) {
+  const w = S.wf.find(x=>x.id===id);
+  return w ? w.name : uid(id);
+}
+function stepName(id) {
+  const s = S.steps.find(x=>x.id===id);
+  return s ? s.name : (id ? '<span style="color:var(--text-3)">'+id.slice(0,8)+'…</span>' : '<span style="color:var(--text-3)">—</span>');
+}
+function dt(d) {
+  if(!d) return '<span style="color:var(--text-3)">—</span>';
+  const o = new Date(d);
+  return `<span style="color:var(--text-2)">${o.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})} ${o.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span>`;
+}
+function stBadge(t) {
+  const m={START:'start',END:'end',TASK:'task',DECISION:'decision',NOTIFICATION:'notif'};
+  return badge(t, m[t]||'misc');
+}
+function exBadge(s) {
+  const m={PENDING:'pending',RUNNING:'running',COMPLETED:'completed',FAILED:'failed',CANCELLED:'cancelled',RETRYING:'retrying',PAUSED:'paused'};
+  return badge(s, m[s]||'misc');
+}
+function wfBadge(active) {
+  return badge(active?'Active':'Inactive', active?'active':'inactive');
+}
+
+/* ── Dashboard ───────────────────────────────────────────────────── */
+function renderDash() {
+  const ex = S.execs;
+  document.getElementById('st-wf').textContent    = S.wf.length;
+  document.getElementById('st-wf-s').textContent  = S.wf.filter(w=>w.isActive).length+' active';
+  document.getElementById('st-ok').textContent    = ex.filter(e=>e.status==='COMPLETED').length;
+  document.getElementById('st-fail').textContent  = ex.filter(e=>e.status==='FAILED').length;
+  document.getElementById('st-run').textContent   = ex.filter(e=>['RUNNING','PENDING'].includes(e.status)).length;
+
+  const recent = [...ex].reverse().slice(0,8);
+  const ec = document.getElementById('d-exec');
+  if (!recent.length) {
+    ec.innerHTML = `<div class="empty"><div class="empty-title">No executions yet</div><div class="empty-sub">Trigger a workflow to see activity</div></div>`;
+  } else {
+    ec.innerHTML = `<div class="tbl-wrap"><table>
+      <thead><tr><th>ID</th><th>Workflow</th><th>Status</th><th>Triggered By</th><th>Started</th></tr></thead>
+      <tbody>${recent.map((e,i)=>`
+        <tr style="animation-delay:${i*.04}s;cursor:pointer" onclick="showExec('${e.id}')">
+          <td>${uid(e.id)}</td>
+          <td>${wfName(e.workflowId)}</td>
+          <td>${exBadge(e.status)}</td>
+          <td style="color:var(--text-2)">${e.triggeredBy||'—'}</td>
+          <td>${dt(e.startedAt)}</td>
+        </tr>`).join('')}
+      </tbody></table></div>`;
+  }
+
+  const active = S.wf.filter(w=>w.isActive).slice(0,5);
+  const wc = document.getElementById('d-wf');
+  if (!active.length) {
+    wc.innerHTML = `<div class="empty"><div class="empty-title">No active workflows</div><div class="empty-sub">Create a workflow to get started</div></div>`;
+  } else {
+    wc.innerHTML = `<div class="tbl-wrap"><table>
+      <thead><tr><th>Name</th><th>Version</th><th>Steps</th><th>Status</th></tr></thead>
+      <tbody>${active.map((w,i)=>`
+        <tr style="animation-delay:${i*.04}s;cursor:pointer" onclick="nav('workflows')">
+          <td style="font-weight:500">${w.name}</td>
+          <td>${badge('v'+w.version,'version')}</td>
+          <td><span style="color:var(--text-2)">${S.steps.filter(s=>s.workflowId===w.id).length}</span></td>
+          <td>${wfBadge(w.isActive)}</td>
+        </tr>`).join('')}
+      </tbody></table></div>`;
+  }
+}
+
+/* ── Workflows ───────────────────────────────────────────────────── */
+function renderWF() {
+  document.getElementById('wf-cnt').textContent = S.wf.length + ' total';
+  const b = document.getElementById('wf-body');
+  if (!S.wf.length) {
+    b.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="empty-title">No workflows yet</div><div class="empty-sub">Click "+ New Workflow" to create one</div></div></td></tr>`;
+    return;
+  }
+  b.innerHTML = S.wf.map((w,i)=>`
+    <tr style="animation-delay:${i*.04}s">
+      <td><span style="font-weight:500">${w.name}</span></td>
+      <td>${badge('v'+w.version,'version')}</td>
+      <td>${wfBadge(w.isActive)}</td>
+      <td><span style="color:var(--text-2)">${S.steps.filter(s=>s.workflowId===w.id).length} steps</span></td>
+      <td>${uid(w.id)}</td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" onclick="editWF('${w.id}')">Edit</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleWF('${w.id}')">${w.isActive?'Deactivate':'Activate'}</button>
+        <button class="btn btn-danger btn-sm" onclick="delWF('${w.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+function openWF(data) {
+  document.getElementById('wf-id').value    = data?.id||'';
+  document.getElementById('m-wf-t').textContent = data?'Edit Workflow':'New Workflow';
+  document.getElementById('wf-name').value  = data?.name||'';
+  document.getElementById('wf-ver').value   = data?.version||1;
+  document.getElementById('wf-active').value= String(data?.isActive??true);
+  document.getElementById('wf-schema').value= data?.inputSchema||'';
+  sm('m-wf');
+}
+function editWF(id){ openWF(S.wf.find(w=>w.id===id)); }
+async function saveWF() {
+  const id   = document.getElementById('wf-id').value;
+  const body = {
+    name:        document.getElementById('wf-name').value.trim(),
+    version:     parseInt(document.getElementById('wf-ver').value),
+    isActive:    document.getElementById('wf-active').value==='true',
+    inputSchema: document.getElementById('wf-schema').value.trim()||null,
+  };
+  if (!body.name){toast('Name is required','err');return;}
+  try{
+    id ? await PUT('/workflows/'+id, body) : await POST('/workflows', body);
+    toast(id?'Workflow updated':'Workflow created','ok');
+    cm('m-wf');
+    await GET('/workflows').then(d=>S.wf=d||[]);
+    syncBadges(); renderWF();
+  }catch(_){}
+}
+async function toggleWF(id){
+  try{await PATCH('/workflows/'+id+'/toggle-active');toast('Status toggled','ok');
+  await GET('/workflows').then(d=>S.wf=d||[]);syncBadges();renderWF();}catch(_){}
+}
+async function delWF(id){
+  if(!confirm('Delete this workflow?'))return;
+  try{await DEL('/workflows/'+id);toast('Deleted','ok');
+  await GET('/workflows').then(d=>S.wf=d||[]);syncBadges();renderWF();}catch(_){}
+}
+
+/* ── Steps ───────────────────────────────────────────────────────── */
+function renderSteps() {
+  // sync filter options
+  const sf = document.getElementById('st-filter');
+  const cur = sf.value;
+  sf.innerHTML = '<option value="">All workflows</option>' +
+    S.wf.map(w=>`<option value="${w.id}" ${cur===w.id?'selected':''}>${w.name} v${w.version}</option>`).join('');
+
+  const list = cur ? S.steps.filter(s=>s.workflowId===cur) : S.steps;
+  document.getElementById('st-cnt').textContent = list.length+' total';
+  const b = document.getElementById('st-body');
+  if (!list.length){
+    b.innerHTML=`<tr><td colspan="6"><div class="empty"><div class="empty-title">No steps found</div></div></td></tr>`;return;
+  }
+  b.innerHTML = list.map((s,i)=>`
+    <tr style="animation-delay:${i*.04}s">
+      <td><span style="color:var(--text-3);font-family:'JetBrains Mono',monospace;font-size:12px">${s.stepOrder}</span></td>
+      <td><span style="font-weight:500">${s.name}</span></td>
+      <td>${stBadge(s.stepType)}</td>
+      <td style="color:var(--text-2)">${wfName(s.workflowId)}</td>
+      <td><span style="color:var(--text-3);font-family:'JetBrains Mono',monospace;font-size:11.5px;max-width:160px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle">${s.metadata||'—'}</span></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" onclick="editStep('${s.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="delStep('${s.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+function openStep(data){
+  const ws = document.getElementById('step-wf');
+  ws.innerHTML = S.wf.map(w=>`<option value="${w.id}" ${data?.workflowId===w.id?'selected':''}>${w.name} v${w.version}</option>`).join('');
+  document.getElementById('step-id').value   = data?.id||'';
+  document.getElementById('m-step-t').textContent = data?'Edit Step':'New Step';
+  document.getElementById('step-name').value = data?.name||'';
+  document.getElementById('step-ord').value  = data?.stepOrder||1;
+  document.getElementById('step-type').value = data?.stepType||'TASK';
+  document.getElementById('step-meta').value = data?.metadata||'';
+  sm('m-step');
+}
+function editStep(id){ openStep(S.steps.find(s=>s.id===id)); }
+async function saveStep(){
+  const id = document.getElementById('step-id').value;
+  const body = {
+    workflowId: document.getElementById('step-wf').value,
+    name:       document.getElementById('step-name').value.trim(),
+    stepOrder:  parseInt(document.getElementById('step-ord').value),
+    stepType:   document.getElementById('step-type').value,
+    metadata:   document.getElementById('step-meta').value.trim()||null,
+  };
+  if(!body.name||!body.workflowId){toast('Name and workflow required','err');return;}
+  try{
+    id?await PUT('/steps/'+id,body):await POST('/steps',body);
+    toast(id?'Step updated':'Step created','ok');
+    cm('m-step');
+    await GET('/steps').then(d=>S.steps=d||[]);
+    syncBadges();renderSteps();
+  }catch(_){}
+}
+async function delStep(id){
+  if(!confirm('Delete this step?'))return;
+  try{await DEL('/steps/'+id);toast('Deleted','ok');
+  await GET('/steps').then(d=>S.steps=d||[]);syncBadges();renderSteps();}catch(_){}
+}
+
+/* ── Rules ───────────────────────────────────────────────────────── */
+function renderRules(){
+  document.getElementById('ru-cnt').textContent = S.rules.length+' total';
+  const b = document.getElementById('ru-body');
+  if(!S.rules.length){
+    b.innerHTML=`<tr><td colspan="5"><div class="empty"><div class="empty-title">No rules yet</div></div></td></tr>`;return;
+  }
+  b.innerHTML = S.rules.map((r,i)=>`
+    <tr style="animation-delay:${i*.04}s">
+      <td style="color:var(--text-1)">${stepName(r.stepId)}</td>
+      <td><span class="code">${r.condition}</span></td>
+      <td style="color:var(--text-2)">${stepName(r.nextStepId)}</td>
+      <td>${badge(String(r.priority),'num')}</td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" onclick="editRule('${r.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="delRule('${r.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+function openRule(data){
+  const ss = document.getElementById('rule-step');
+  const ns = document.getElementById('rule-next');
+  ss.innerHTML = S.steps.map(s=>`<option value="${s.id}" ${data?.stepId===s.id?'selected':''}>${s.name} (${s.stepType})</option>`).join('');
+  ns.innerHTML = '<option value="">— ends execution —</option>'+
+    S.steps.map(s=>`<option value="${s.id}" ${data?.nextStepId===s.id?'selected':''}>${s.name} (${s.stepType})</option>`).join('');
+  document.getElementById('rule-id').value   = data?.id||'';
+  document.getElementById('m-rule-t').textContent = data?'Edit Rule':'New Rule';
+  document.getElementById('rule-cond').value = data?.condition||'DEFAULT';
+  document.getElementById('rule-prio').value = data?.priority??0;
+  sm('m-rule');
+}
+function editRule(id){ openRule(S.rules.find(r=>r.id===id)); }
+async function saveRule(){
+  const id = document.getElementById('rule-id').value;
+  const body = {
+    stepId:     document.getElementById('rule-step').value,
+    condition:  document.getElementById('rule-cond').value.trim(),
+    nextStepId: document.getElementById('rule-next').value||null,
+    priority:   parseInt(document.getElementById('rule-prio').value),
+  };
+  if(!body.stepId||!body.condition){toast('Step and condition required','err');return;}
+  try{
+    id?await PUT('/rules/'+id,body):await POST('/rules',body);
+    toast(id?'Rule updated':'Rule created','ok');
+    cm('m-rule');
+    await GET('/rules').then(d=>S.rules=d||[]);
+    syncBadges();renderRules();
+  }catch(_){}
+}
+async function delRule(id){
+  if(!confirm('Delete this rule?'))return;
+  try{await DEL('/rules/'+id);toast('Deleted','ok');
+  await GET('/rules').then(d=>S.rules=d||[]);syncBadges();renderRules();}catch(_){}
+}
+
+/* ── Executions ──────────────────────────────────────────────────── */
+function tabEx(el, val){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('ex-filter').value = val;
+  renderExecs();
+}
+function renderExecs(){
+  const f = document.getElementById('ex-filter').value;
+  const list = f ? S.execs.filter(e=>e.status===f) : S.execs;
+  document.getElementById('ex-cnt').textContent = list.length+' total';
+  const b = document.getElementById('ex-body');
+  if(!list.length){
+    b.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-title">No executions found</div></div></td></tr>`;return;
+  }
+  b.innerHTML = [...list].reverse().map((e,i)=>`
+    <tr style="animation-delay:${i*.03}s;cursor:pointer" onclick="showExec('${e.id}')">
+      <td>${uid(e.id)}</td>
+      <td>${wfName(e.workflowId)}</td>
+      <td>${exBadge(e.status)}</td>
+      <td style="color:var(--text-2)">${e.triggeredBy||'—'}</td>
+      <td>${e.retries>0?`<span style="color:var(--amber);font-family:'JetBrains Mono',monospace;font-size:12px">${e.retries}×</span>`:'<span style="color:var(--text-3)">0</span>'}</td>
+      <td>${dt(e.startedAt)}</td>
+      <td onclick="event.stopPropagation()"><div style="display:flex;gap:6px">
+        ${['PENDING','RUNNING'].includes(e.status)?`<button class="btn btn-danger btn-sm" onclick="cancelEx('${e.id}')">Cancel</button>`:''}
+        ${e.status==='FAILED'?`<button class="btn btn-success btn-sm" onclick="retryEx('${e.id}')">Retry</button>`:''}
+      </div></td>
+    </tr>`).join('');
+}
+async function showExec(id){
+  sm('m-exec');
+  const b = document.getElementById('exec-detail');
+  b.innerHTML = `<div style="text-align:center;padding:24px"><div class="spin"></div></div>`;
+  try{
+    const e = await GET('/executions/'+id);
+    const logHtml = (e.logs||'').split('\n').filter(Boolean).map(l=>{
+      const ts  = (l.match(/\[([^\]]+)\]/)||[])[1]||'';
+      const msg = l.replace(/\[[^\]]+\]\s*/,'');
+      const cls = /complet/i.test(msg)?'log-ok':/fail|error/i.test(msg)?'log-err':'';
+      return `<div><span class="log-ts">${ts}</span><span class="${cls}">${msg}</span></div>`;
+    }).join('');
+    b.innerHTML = `
+      <div class="result-meta">
+        <div><div class="rm-label">Status</div><div class="rm-value">${exBadge(e.status)}</div></div>
+        <div><div class="rm-label">Workflow</div><div class="rm-value">${wfName(e.workflowId)}</div></div>
+        <div><div class="rm-label">Triggered By</div><div class="rm-value" style="color:var(--text-2)">${e.triggeredBy||'—'}</div></div>
+        <div><div class="rm-label">Version</div><div class="rm-value">${badge('v'+e.workflowVersion,'version')}</div></div>
+        <div><div class="rm-label">Started</div><div class="rm-value">${e.startedAt?new Date(e.startedAt).toLocaleString():'—'}</div></div>
+        <div><div class="rm-label">Ended</div><div class="rm-value">${e.endedAt?new Date(e.endedAt).toLocaleString():'—'}</div></div>
+        <div><div class="rm-label">Retries</div><div class="rm-value" style="color:${e.retries>0?'var(--amber)':'var(--text-2)'}">${e.retries}</div></div>
+        <div><div class="rm-label">Current Step</div><div class="rm-value">${stepName(e.currentStepId)}</div></div>
+      </div>
+      ${e.data?`<div class="rm-label" style="margin-bottom:6px">Input Data</div>
+        <div class="logbox" style="margin-bottom:14px;color:#7dd3fc">${JSON.stringify(JSON.parse(e.data||'{}'),null,2)}</div>`:''}
+      <div class="rm-label" style="margin-bottom:6px">Execution Log</div>
+      <div class="logbox">${logHtml||'<span style="color:var(--text-3)">No log entries</span>'}</div>`;
+  }catch(_){}
+}
+async function cancelEx(id){
+  try{await PATCH('/executions/'+id+'/cancel');toast('Cancelled','ok');
+  await GET('/executions').then(d=>S.execs=d||[]);syncBadges();renderExecs();}catch(_){}
+}
+async function retryEx(id){
+  try{await PATCH('/executions/'+id+'/retry');toast('Retry queued','ok');
+  await GET('/executions').then(d=>S.execs=d||[]);syncBadges();renderExecs();}catch(_){}
+}
+
+/* ── Trigger ─────────────────────────────────────────────────────── */
+function renderTrigger(){
+  const sel = document.getElementById('t-wf');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Select a workflow…</option>'+
+    S.wf.filter(w=>w.isActive).map(w=>`<option value="${w.id}" ${cur===w.id?'selected':''}>${w.name} v${w.version}</option>`).join('');
+}
+async function doTrigger(mode){
+  const wfId = document.getElementById('t-wf').value;
+  const by   = document.getElementById('t-by').value.trim();
+  const data = document.getElementById('t-data').value.trim();
+  if(!wfId){toast('Select a workflow','err');return;}
+  if(!by)  {toast('Triggered-by is required','err');return;}
+  if(data){try{JSON.parse(data)}catch(_){toast('Input data is not valid JSON','err');return;}}
+  const bs = document.getElementById('t-sync');
+  const ba = document.getElementById('t-async');
+  bs.disabled=ba.disabled=true;
+  bs.innerHTML=`<div class="spin" style="width:12px;height:12px;border-width:2px"></div> Running…`;
+  ba.innerHTML=`<div class="spin" style="width:12px;height:12px;border-width:2px"></div> Queuing…`;
+  document.getElementById('t-result').innerHTML=
+    `<div style="display:flex;align-items:center;justify-content:center;height:120px;gap:10px;color:var(--text-2)"><div class="spin"></div> Executing…</div>`;
+  try{
+    const ep = mode==='async'?'/executions/trigger/async':'/executions/trigger';
+    const ex = await POST(ep,{workflowId:wfId,triggeredBy:by,data:data||null});
+    renderTriggerResult(ex,mode);
+    toast('Execution '+ex.status, ex.status==='COMPLETED'?'ok':ex.status==='FAILED'?'err':'info');
+    await GET('/executions').then(d=>S.execs=d||[]);syncBadges();
+  }catch(_){
+    document.getElementById('t-result').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:120px;color:var(--red)">Execution failed</div>`;
+  }finally{
+    bs.disabled=ba.disabled=false;
+    bs.innerHTML='▶ Run (sync)';
+    ba.innerHTML='⚡ Queue (async)';
+  }
+}
+function renderTriggerResult(ex,mode){
+  const logHtml = (ex.logs||'').split('\n').filter(Boolean).map(l=>{
+    const ts  = (l.match(/\[([^\]]+)\]/)||[])[1]||'';
+    const msg = l.replace(/\[[^\]]+\]\s*/,'');
+    const cls = /complet/i.test(msg)?'log-ok':/fail/i.test(msg)?'log-err':'';
+    return `<div><span class="log-ts">${ts}</span><span class="${cls}">${msg}</span></div>`;
+  }).join('');
+
+  const steps = S.steps.filter(s=>s.workflowId===ex.workflowId)
+                        .sort((a,b)=>a.stepOrder-b.stepOrder);
+  const pipe = steps.length ? `<div class="pipeline" style="margin:12px 0">${steps.map((s,i)=>`
+    <div class="pipe-node ${ex.status==='COMPLETED'?'done':s.id===ex.currentStepId?'active':''}">
+      <span class="pipe-dot"></span>${s.name}
+    </div>${i<steps.length-1?'<div class="pipe-arrow"></div>':''}`).join('')}</div>` : '';
+
+  document.getElementById('t-result').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      ${exBadge(ex.status)}
+      ${uid(ex.id)}
+      ${mode==='async'?`<span style="color:var(--text-3);font-size:11.5px;margin-left:auto">Poll GET /executions/${ex.id.slice(0,8)}…</span>`:''}
+    </div>
+    ${pipe}
+    <div class="result-meta" style="margin-bottom:12px">
+      <div><div class="rm-label">Started</div><div class="rm-value">${ex.startedAt?new Date(ex.startedAt).toLocaleTimeString():'—'}</div></div>
+      <div><div class="rm-label">Ended</div><div class="rm-value">${ex.endedAt?new Date(ex.endedAt).toLocaleTimeString():'—'}</div></div>
+      <div><div class="rm-label">Version</div><div class="rm-value">v${ex.workflowVersion}</div></div>
+      <div><div class="rm-label">Retries</div><div class="rm-value" style="color:${ex.retries>0?'var(--amber)':'var(--text-1)'}">${ex.retries}</div></div>
+    </div>
+    <div class="rm-label" style="margin-bottom:6px">Execution Log</div>
+    <div class="logbox">${logHtml||'<span style="color:#475569">No log entries</span>'}</div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="nav('executions')">View all executions</button>
+      ${ex.status==='FAILED'?`<button class="btn btn-success btn-sm" onclick="retryEx('${ex.id}');nav('executions')">Retry</button>`:''}
+    </div>`;
+}
+
+/* ── Modal helpers ───────────────────────────────────────────────── */
+function sm(id){document.getElementById(id).style.display='flex';document.body.style.overflow='hidden'}
+function cm(id){document.getElementById(id).style.display='none';document.body.style.overflow=''}
+function oc(e,id){if(e.target===document.getElementById(id))cm(id)}
+
+/* ── Toast ───────────────────────────────────────────────────────── */
+function toast(msg, type='info'){
+  const icons={ok:'✓',err:'✕',info:'i'};
+  const el=document.createElement('div');
+  el.className=`toast toast-${type}`;
+  el.innerHTML=`<span class="t-icon" style="font-size:14px;font-weight:600;flex-shrink:0">${icons[type]}</span> ${msg}`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(),3200);
+}
+
+/* ── Boot ────────────────────────────────────────────────────────── */
+(async()=>{
+  await fetchAll();
+  renderDash();
+})();
+</script>
+</body>
+</html>

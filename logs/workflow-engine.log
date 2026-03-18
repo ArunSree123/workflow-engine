@@ -1,0 +1,189 @@
+2026-03-18 10:30:27.959 [main] INFO  c.w.engine.WorkflowEngineE2ETest - Starting WorkflowEngineE2ETest using Java 17.0.17 with PID 2756 (started by arunkumaranp in /Users/arunkumaranp/Downloads/workflow-engine 7)
+2026-03-18 10:30:27.960 [main] INFO  c.w.engine.WorkflowEngineE2ETest - The following 1 profile is active: "test"
+2026-03-18 10:30:28.310 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-18 10:30:28.339 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 25 ms. Found 4 JPA repository interfaces.
+2026-03-18 10:30:28.713 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-18 10:30:28.726 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-18 10:30:28.811 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-03-18 10:30:28.812 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-18 10:30:28.832 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-18 10:30:29.310 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18 10:30:29.473 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-18 10:30:29.876 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-18 10:30:29.887 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-03-18 10:30:30.052 [main] INFO  c.w.engine.WorkflowEngineE2ETest - Started WorkflowEngineE2ETest in 2.233 seconds (process running for 2.989)
+2026-03-18 10:30:30.369 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=e3c45d17-7bad-40da-9c78-e88a305010cd
+2026-03-18 10:30:30.370 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution e3c45d17-7bad-40da-9c78-e88a305010cd → RUNNING
+2026-03-18 10:30:30.448 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=dee6fbe1-8c5e-430a-997f-30775bb0afbc matched → transitioning to step id=00b237f2-bd51-45f5-b013-1850b9a05eef
+2026-03-18 10:30:30.450 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=2412cd06-de96-4057-bb52-e5affcde84d3 matched → transitioning to step id=1b7340cc-2e42-41cb-85f4-cf4d73b0dec7
+2026-03-18 10:30:30.455 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution e3c45d17-7bad-40da-9c78-e88a305010cd → COMPLETED
+2026-03-18 10:30:30.489 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=efec552a-1ef6-42cf-9721-d822a8fec287
+2026-03-18 10:30:30.490 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution efec552a-1ef6-42cf-9721-d822a8fec287 → RUNNING
+2026-03-18 10:30:30.495 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=c2693bc0-339d-4efe-bc8f-ce1d3ec30a82 matched → transitioning to step id=25753d7a-ab1e-46ab-ad2a-f3035a5e4b85
+2026-03-18 10:30:30.497 [main] WARN  c.workflow.engine.engine.RuleEngine - No rule matched for step id=25753d7a-ab1e-46ab-ad2a-f3035a5e4b85
+2026-03-18 10:30:30.498 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution efec552a-1ef6-42cf-9721-d822a8fec287 → COMPLETED
+2026-03-18 10:30:30.511 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=4901ca76-268a-490c-90a7-6fc2af0389fc
+2026-03-18 10:30:30.512 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 4901ca76-268a-490c-90a7-6fc2af0389fc → RUNNING
+2026-03-18 10:30:30.518 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=72f038d6-3b91-429a-91ab-4d9f03287fe0 matched → transitioning to step id=5faf279b-a681-449b-b23a-add1804c23b8
+2026-03-18 10:30:30.519 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=2e734776-08bb-45c4-8c46-2a4d6d6749a3 matched → transitioning to step id=43444fb0-7f8a-4205-8a6e-b84636498702
+2026-03-18 10:30:30.520 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 4901ca76-268a-490c-90a7-6fc2af0389fc → COMPLETED
+2026-03-18 10:30:30.524 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=b5ea7584-6749-499d-98bd-497198652290
+2026-03-18 10:30:30.525 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution b5ea7584-6749-499d-98bd-497198652290 → RUNNING
+2026-03-18 10:30:30.525 [main] ERROR c.w.engine.engine.WorkflowExecutor - Execution b5ea7584-6749-499d-98bd-497198652290 → FAILED: Workflow has no startStepId configured
+2026-03-18 10:30:30.530 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=b091be69-54c8-4dfb-95cf-d3713afed6ca
+2026-03-18 10:30:30.531 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution b091be69-54c8-4dfb-95cf-d3713afed6ca → RUNNING
+2026-03-18 10:30:30.537 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=2df75d93-1876-43e8-8a21-75332c5e0c8b matched → transitioning to step id=45bde6ad-d1cb-4d40-ba0f-4fefc9dde358
+2026-03-18 10:30:30.539 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=e15e93bb-946e-4f01-955a-cae3031598fc matched → transitioning to step id=c918a09e-e220-4d39-b64a-f2808e175fdc
+2026-03-18 10:30:30.540 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=1376e9da-6488-496b-b7a1-936f312293a4 matched → transitioning to step id=600ac804-f17d-43c3-b190-44ccc23bf665
+2026-03-18 10:30:30.541 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution b091be69-54c8-4dfb-95cf-d3713afed6ca → COMPLETED
+2026-03-18 10:30:30.548 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=6d743c99-4032-437f-bfdc-9701ccb9712d
+2026-03-18 10:30:30.548 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 6d743c99-4032-437f-bfdc-9701ccb9712d → RUNNING
+2026-03-18 10:30:30.553 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=d5c32434-9761-4829-ad6d-c11feb7a121f matched → transitioning to step id=b6d23d01-8d65-4e34-a665-cd0dfa0c8a49
+2026-03-18 10:30:30.555 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=4af70e0c-ad5a-40e1-8d7f-bb81cd215029 matched → transitioning to step id=b062e062-2566-42d1-95e1-fc012857a3f9
+2026-03-18 10:30:30.555 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 6d743c99-4032-437f-bfdc-9701ccb9712d → COMPLETED
+2026-03-18 10:30:30.561 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=1dd88f37-b66b-4334-8970-e9a49c7bd2a4
+2026-03-18 10:30:30.561 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 1dd88f37-b66b-4334-8970-e9a49c7bd2a4 → RUNNING
+2026-03-18 10:30:30.567 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=ad3a04a8-b47b-4bb7-a917-4dfa50af8cb7 matched → transitioning to step id=23e8d537-cd53-410b-b54d-7d79dffa6315
+2026-03-18 10:30:30.568 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=39193cc1-d42a-4852-b2f4-ea10ab1d0608 matched → transitioning to step id=c5975e5c-5f6c-4b1b-8b64-a86af8405d04
+2026-03-18 10:30:30.569 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=f321d29f-be99-4e94-8540-0b041de6ffac matched → transitioning to step id=9e8a4976-aae0-41bf-b80c-0d9a6953bdf0
+2026-03-18 10:30:30.570 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 1dd88f37-b66b-4334-8970-e9a49c7bd2a4 → COMPLETED
+2026-03-18 10:30:30.575 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18 10:30:30.579 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-03-18 10:30:30.580 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-18 10:30:55.452 [main] INFO  c.w.engine.WorkflowEngineE2ETest - Starting WorkflowEngineE2ETest using Java 17.0.17 with PID 2771 (started by arunkumaranp in /Users/arunkumaranp/Downloads/workflow-engine 7)
+2026-03-18 10:30:55.453 [main] INFO  c.w.engine.WorkflowEngineE2ETest - The following 1 profile is active: "test"
+2026-03-18 10:30:55.783 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-18 10:30:55.813 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 25 ms. Found 4 JPA repository interfaces.
+2026-03-18 10:30:56.192 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-18 10:30:56.204 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-18 10:30:56.292 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-03-18 10:30:56.293 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-18 10:30:56.306 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-18 10:30:56.775 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18 10:30:56.934 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-18 10:30:57.320 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-18 10:30:57.331 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-03-18 10:30:57.499 [main] INFO  c.w.engine.WorkflowEngineE2ETest - Started WorkflowEngineE2ETest in 2.191 seconds (process running for 2.732)
+2026-03-18 10:30:57.819 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=8876a2b6-5b64-4a9a-9245-c6f0df8cbfe7
+2026-03-18 10:30:57.820 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 8876a2b6-5b64-4a9a-9245-c6f0df8cbfe7 → RUNNING
+2026-03-18 10:30:57.893 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=c500bdb9-a3bf-4fd2-a5a7-8efe185b00e9 matched → transitioning to step id=d9c71504-9377-46d2-8e39-5f2414dc979b
+2026-03-18 10:30:57.895 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=ad25fac3-b3b5-4ef6-9cb7-8746e9df14f7 matched → transitioning to step id=d677eedd-0089-4791-ab40-efd71dab6c82
+2026-03-18 10:30:57.900 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 8876a2b6-5b64-4a9a-9245-c6f0df8cbfe7 → COMPLETED
+2026-03-18 10:30:57.935 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=9476217a-5df7-43db-9bb0-a818cf9d9cae
+2026-03-18 10:30:57.935 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 9476217a-5df7-43db-9bb0-a818cf9d9cae → RUNNING
+2026-03-18 10:30:57.941 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=a83ce3e9-e023-4e2b-8932-f88e5c0600a7 matched → transitioning to step id=4a3df3f9-adbc-4330-a5b4-94929d6954b6
+2026-03-18 10:30:57.942 [main] WARN  c.workflow.engine.engine.RuleEngine - No rule matched for step id=4a3df3f9-adbc-4330-a5b4-94929d6954b6
+2026-03-18 10:30:57.943 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 9476217a-5df7-43db-9bb0-a818cf9d9cae → COMPLETED
+2026-03-18 10:30:57.958 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=412f1a72-1d5e-4bb1-a69b-0e68a2a8de2a
+2026-03-18 10:30:57.959 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 412f1a72-1d5e-4bb1-a69b-0e68a2a8de2a → RUNNING
+2026-03-18 10:30:57.969 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=d1c3cd3f-9dfe-4946-bc3d-c7bff6fc816c matched → transitioning to step id=66920119-36e0-4d1a-82a7-207d93c52bbd
+2026-03-18 10:30:57.970 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=dbab6e84-956b-4397-a4d9-21518264667e matched → transitioning to step id=7bf8faa6-9861-4ef8-96ac-492344047fc4
+2026-03-18 10:30:57.971 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 412f1a72-1d5e-4bb1-a69b-0e68a2a8de2a → COMPLETED
+2026-03-18 10:30:57.976 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=9455fe12-d7a8-4a04-8baf-81b73228134e
+2026-03-18 10:30:57.977 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution 9455fe12-d7a8-4a04-8baf-81b73228134e → RUNNING
+2026-03-18 10:30:57.977 [main] ERROR c.w.engine.engine.WorkflowExecutor - Execution 9455fe12-d7a8-4a04-8baf-81b73228134e → FAILED: Workflow has no startStepId configured
+2026-03-18 10:30:57.984 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=b8800497-cafb-4fc3-b512-c3ae3ea1fb3a
+2026-03-18 10:30:57.984 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution b8800497-cafb-4fc3-b512-c3ae3ea1fb3a → RUNNING
+2026-03-18 10:30:57.991 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=2645a6b7-1498-4a25-8996-9657c1c8a7b3 matched → transitioning to step id=a75d39a4-7872-4170-be7e-8cf40a5f829d
+2026-03-18 10:30:57.993 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=e8b155dc-d69b-49af-b621-6503e493c9e6 matched → transitioning to step id=96065eaa-8d40-4633-996f-a0e85ff3ad40
+2026-03-18 10:30:57.995 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=f5c98da0-61f0-4b8a-9498-bd021f109495 matched → transitioning to step id=cbb10888-2013-480c-9948-22eac301d14d
+2026-03-18 10:30:57.997 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution b8800497-cafb-4fc3-b512-c3ae3ea1fb3a → COMPLETED
+2026-03-18 10:30:58.002 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=f8eb82e4-c73f-43dd-9bb9-a14616c4ac48
+2026-03-18 10:30:58.003 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution f8eb82e4-c73f-43dd-9bb9-a14616c4ac48 → RUNNING
+2026-03-18 10:30:58.012 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=66995c21-fde8-4c41-b74c-fdc2e1dfc3fa matched → transitioning to step id=1589649f-2e8a-4b2d-a021-7a03ccc3ca30
+2026-03-18 10:30:58.014 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=cc89891e-2b0c-4236-9038-761d47d54862 matched → transitioning to step id=a69a5435-015e-4366-991f-b5eba1d9e2d4
+2026-03-18 10:30:58.014 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution f8eb82e4-c73f-43dd-9bb9-a14616c4ac48 → COMPLETED
+2026-03-18 10:30:58.021 [main] INFO  c.w.engine.service.ExecutionService - Execution created id=c8dae3ec-5c8c-4b72-8fb2-f0723bcdea40
+2026-03-18 10:30:58.022 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution c8dae3ec-5c8c-4b72-8fb2-f0723bcdea40 → RUNNING
+2026-03-18 10:30:58.028 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=574341da-779f-4277-9c3a-5507c61289a9 matched → transitioning to step id=07f2ded8-1207-4830-9af8-1270d97fd5c1
+2026-03-18 10:30:58.030 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=e94b71a7-3505-48a9-91a6-4dc186c0ae58 matched → transitioning to step id=7cf988b9-c5e3-4673-8023-786d65d71f63
+2026-03-18 10:30:58.031 [main] INFO  c.workflow.engine.engine.RuleEngine - Rule id=c91e4ce1-3ebf-4088-856d-5e6cffa9f088 matched → transitioning to step id=a82157da-4ad2-4e42-b560-5b3c236fd8d4
+2026-03-18 10:30:58.032 [main] INFO  c.w.engine.engine.WorkflowExecutor - Execution c8dae3ec-5c8c-4b72-8fb2-f0723bcdea40 → COMPLETED
+2026-03-18 10:30:58.038 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18 10:30:58.042 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-03-18 10:30:58.043 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-18 10:34:00.082 [restartedMain] INFO  c.w.engine.WorkflowEngineApplication - Starting WorkflowEngineApplication using Java 21.0.9 with PID 2852 (/Users/arunkumaranp/Downloads/workflow-engine 7/target/classes started by arunkumaranp in /Users/arunkumaranp/Downloads/workflow-engine 7)
+2026-03-18 10:34:00.083 [restartedMain] INFO  c.w.engine.WorkflowEngineApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-18 10:34:00.104 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-18 10:34:00.104 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-18 10:34:00.387 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-18 10:34:00.416 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 25 ms. Found 4 JPA repository interfaces.
+2026-03-18 10:34:00.671 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-03-18 10:34:00.676 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-03-18 10:34:00.677 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-03-18 10:34:00.696 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-03-18 10:34:00.696 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 591 ms
+2026-03-18 10:34:00.711 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-18 10:34:00.903 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/workflowdb user=SA
+2026-03-18 10:34:00.903 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-18 10:34:00.908 [restartedMain] INFO  o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:./data/workflowdb'
+2026-03-18 10:34:01.117 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-18 10:34:01.143 [restartedMain] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-18 10:34:01.557 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18 10:34:01.711 [restartedMain] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-18 10:34:02.076 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-18 10:34:02.090 [restartedMain] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-03-18 10:34:02.228 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-03-18 10:34:02.246 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-03-18 10:34:02.252 [restartedMain] INFO  c.w.engine.WorkflowEngineApplication - Started WorkflowEngineApplication in 2.332 seconds (process running for 2.555)
+2026-03-18 10:34:02.290 [restartedMain] INFO  c.w.engine.init.DataInitializer - [SEED] Seeding sample workflow…
+2026-03-18 10:34:02.307 [restartedMain] INFO  c.w.engine.init.DataInitializer - [SEED] Sample workflow seeded — id=7dba85a7-4543-4d48-9064-46ea7bef1d95
+2026-03-18 10:34:07.521 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-18 10:34:07.986 [http-nio-8080-exec-6] ERROR c.w.e.config.GlobalExceptionHandler - Unexpected error: No static resource favicon.ico.
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-03-18 10:34:07.995 [http-nio-8080-exec-6] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-03-18 10:34:21.098 [http-nio-8080-exec-1] INFO  c.w.engine.service.RuleService - Updating rule id=39ac2b54-c4c4-4ca3-a639-59246fc47d38
+2026-03-18 10:34:21.110 [http-nio-8080-exec-1] INFO  c.w.engine.service.RuleService - Rule updated id=39ac2b54-c4c4-4ca3-a639-59246fc47d38
+2026-03-18 10:34:24.612 [http-nio-8080-exec-3] INFO  c.w.engine.service.RuleService - Updating rule id=bb208056-303d-4fdf-9b14-951af2a3723e
+2026-03-18 10:34:24.615 [http-nio-8080-exec-3] INFO  c.w.engine.service.RuleService - Rule updated id=bb208056-303d-4fdf-9b14-951af2a3723e
+2026-03-18 10:35:05.094 [http-nio-8080-exec-5] INFO  c.w.engine.service.ExecutionService - Execution created id=2d55c1f8-61fc-4ea2-a066-58c15da788d3
+2026-03-18 10:35:05.103 [http-nio-8080-exec-5] INFO  c.w.e.controller.ExecutionController - [SYNC] Execution triggered: id=2d55c1f8-61fc-4ea2-a066-58c15da788d3
+2026-03-18 10:35:05.112 [http-nio-8080-exec-5] INFO  c.w.engine.engine.WorkflowExecutor - Execution 2d55c1f8-61fc-4ea2-a066-58c15da788d3 → RUNNING
+2026-03-18 10:35:05.152 [http-nio-8080-exec-5] INFO  c.workflow.engine.engine.RuleEngine - Rule id=39ac2b54-c4c4-4ca3-a639-59246fc47d38 matched → transitioning to step id=bb8e0ec5-b215-4c26-892c-134bfbfe1a19
+2026-03-18 10:35:05.157 [http-nio-8080-exec-5] INFO  c.workflow.engine.engine.RuleEngine - Rule id=0d85f4b2-4453-4c9e-9b78-0f13b8c6360d matched → transitioning to step id=53abcdda-f0bc-4bd5-9d5e-c78848332d07
+2026-03-18 10:35:05.161 [http-nio-8080-exec-5] INFO  c.workflow.engine.engine.RuleEngine - Rule id=d1f22d66-ea55-48a3-b868-d8aa57304629 matched → transitioning to step id=42001a5b-038b-45ab-b1b2-68accb13a927
+2026-03-18 10:35:05.166 [http-nio-8080-exec-5] INFO  c.workflow.engine.engine.RuleEngine - Rule id=0b50028b-3487-492b-9e48-417d915d8ef1 matched → transitioning to step id=c9ce9e75-1bd1-4d44-aaee-c43bb4113656
+2026-03-18 10:35:05.171 [http-nio-8080-exec-5] INFO  c.workflow.engine.engine.RuleEngine - Rule id=3039a8b3-d6d0-42a6-8d07-2f1a8c8a0854 matched → transitioning to step id=4ff78cac-9246-45c1-9ea8-b70f8daddf18
+2026-03-18 10:35:05.184 [http-nio-8080-exec-5] INFO  c.w.engine.engine.WorkflowExecutor - Execution 2d55c1f8-61fc-4ea2-a066-58c15da788d3 → COMPLETED
